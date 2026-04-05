@@ -1,0 +1,40 @@
+type Customer {
+    id: ID!
+    fullName: String
+    gender: GenderEnum
+    dob: String
+    imageUrl: String
+    createdAt: String!
+    updatedAt: String
+    deletedAt: String
+    status: Status
+    account: Account
+    bookings: [Booking]
+}
+
+type Profile {
+    fullName: String
+    gender: GenderEnum
+    dob: String
+    imageUrl: String
+    createdAt: String!
+    account: Account
+    bookings: [Booking]
+}
+
+input CustomerUpdate {
+    fullName : String
+    gender : GenderEnum
+    dob : String
+    imageUrl : String
+}
+
+extend type Query {
+    getCustomersActive: [Customer]
+    getCustomerDetail(id: ID!): Customer
+    getCustomerProfile(id: ID!): Profile
+}
+
+extend type Mutation {
+    updateCustomer(id: ID!, customer: CustomerUpdate): Customer
+}

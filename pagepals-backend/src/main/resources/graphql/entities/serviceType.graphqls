@@ -1,0 +1,10 @@
+type ServiceType{
+    id: ID!
+    name: String!
+    description: String!
+}
+
+extend type Query{
+    getListServiceType: [ServiceType]
+    getListServiceTypesByServicesOfReaderBook(readerId: ID!, bookId: ID!): [ServiceType]
+}

@@ -1,0 +1,10 @@
+enum ReportTypeEnum {
+    BOOKING
+    READER
+}
+
+enum ReportStateEnum {
+    PENDING
+    PROCESSED
+    REJECTED
+}

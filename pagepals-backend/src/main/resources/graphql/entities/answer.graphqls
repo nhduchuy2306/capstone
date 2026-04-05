@@ -1,0 +1,10 @@
+type Answer {
+    id: ID!
+    content: String
+    question: Question
+}
+
+input AnswerInput{
+    content: String
+    questionId: ID
+}

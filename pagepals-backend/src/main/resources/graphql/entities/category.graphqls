@@ -1,0 +1,12 @@
+type Category {
+    id: ID!
+    name: String
+    description: String
+    status: Status
+    books: [Book]
+}
+
+extend type Query {
+    getListCategories: [Category]
+#    category(id: ID!): Category
+}

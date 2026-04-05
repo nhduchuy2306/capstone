@@ -1,0 +1,8 @@
+type Question {
+    id: ID!
+    content: String
+}
+
+extend type Query {
+    getListQuestion: [Question]
+}

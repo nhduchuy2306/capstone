@@ -1,0 +1,62 @@
+type Event {
+    id: ID!
+    startAt: String
+    createdAt: String
+    limitCustomer: Int
+    activeSlot: Int
+    isFeatured: Boolean
+    state: EventStateEnum
+    price: Int
+    seminar: Seminar
+    bookings: [Booking]
+}
+
+type ListEvent {
+    list: [Event]
+    pagination: Paging
+}
+
+type EventBooking {
+    event: Event
+    booking: Booking
+}
+
+enum EventStateEnum {
+    ACTIVE
+    INACTIVE
+}
+
+input CreateEventInput {
+    seminarId: ID!
+    startAt: String
+    limitCustomer: Int
+    price: Int
+    isFeatured: Boolean
+    advertiseStartAt: String
+    advertiseEndAt: String
+}
+
+input UpdateEventInput {
+    startAt: String
+    limitCustomer: Int
+    price: Int
+}
+
+extend type Query {
+    getEventById(id: ID!): Event
+    getAllEvents(page: Int, pageSize: Int, sort: String): ListEvent
+    getAllEventBySeminarId(seminarId: ID, page: Int, pageSize: Int, sort: String): ListEvent
+    getAllEventsNotJoinByCustomer(customerId: ID, page: Int, pageSize: Int, sort: String): ListEvent
+    getAllEventsByReader(readerId: ID, page: Int, pageSize: Int, sort: String): ListEvent
+    getAllActiveEventsByReader(readerId: ID, page: Int, pageSize: Int, sort: String): ListEvent
+    getAllActiveEvents(page: Int, pageSize: Int, sort: String): ListEvent
+}
+
+extend type Mutation {
+    createEvent(input: CreateEventInput!, readerId: ID): Event
+    updateEvent(input: UpdateEventInput!, id: ID): Event
+    deleteEvent(id: ID!): Event
+    bookEvent(eventId: ID!, customerId: ID!): EventBooking
+    advertiseEvent(eventId: ID!, readerId: ID!, advertiseAt: String): Event
+    completeEventBooking(eventId: ID!): Event
+}

@@ -1,0 +1,14 @@
+type AccountState {
+    id: ID!
+    name: String
+    accounts: [Account]
+}
+
+type AccountStateRead {
+    id: ID!
+    name: String
+}
+
+extend type Query{
+    getListAccountState: [AccountStateRead]
+}
